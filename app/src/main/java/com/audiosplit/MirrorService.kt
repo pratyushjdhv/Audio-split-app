@@ -193,10 +193,11 @@ class MirrorService : Service() {
         MirrorState.error(null)
         // Before the engine starts, so its first reports land on a clean slate.
         MirrorState.resumed()
-        refreshNotification()
         startEngine(target)
+        refreshNotification()
     }
 
+    /** Derives paused from [engine], so call it after the engine has been built or torn down. */
     private fun refreshNotification() {
         getSystemService(NotificationManager::class.java).notify(
             MirrorNotification.ID,
