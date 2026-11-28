@@ -12,3 +12,13 @@ captures/
 *.jks
 keystore.properties
 .kotlin/
+
+# Android Studio "Inspect Code" HTML exports. Export them outside the project: left here,
+# the next inspection scans the old report too.
+/index.html
+/script.js
+/styles.css
+
+# Written by Android Studio for its own Gradle daemon (JetBrains JDK 21). CI runs on a stock
+# JDK 17 and would fail looking for it.
+/gradle/gradle-daemon-jvm.properties
