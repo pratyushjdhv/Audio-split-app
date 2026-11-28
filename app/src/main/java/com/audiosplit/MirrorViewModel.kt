@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /** Where the source app's audio is going, as far as the system will say. */
 sealed interface PlayingNow {
@@ -131,7 +132,7 @@ class MirrorViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             local.map { Tuning(it.delayMs, it.gain, it.autoSync) }
                 .distinctUntilChanged()
-                .debounce(TUNING_DEBOUNCE_MS)
+                .debounce(TUNING_DEBOUNCE_MS.milliseconds)
                 .collect { t ->
                     if (MirrorState.status.value.running) {
                         MirrorService.update(getApplication(), t.delayMs, t.gain, t.autoSync)
@@ -208,7 +209,7 @@ class MirrorViewModel(app: Application) : AndroidViewModel(app) {
         }
         toneTimer?.cancel()
         toneTimer = viewModelScope.launch {
-            delay(TONE_DURATION_MS + 300L)
+            delay((TONE_DURATION_MS + 300).milliseconds)
             local.update { it.copy(toneRunning = false) }
         }
     }

@@ -94,5 +94,5 @@ fun AudioDeviceInfo.toOutputDevice() = OutputDevice(
     id = id,
     type = type,
     productName = productName?.toString().orEmpty(),
-    address = address.orEmpty(),
+    address = address,
 )

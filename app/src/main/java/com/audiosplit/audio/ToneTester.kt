@@ -104,7 +104,7 @@ object ToneTester {
 
         track.write(pcm, 0, pcm.size)
         track.setLoopPoints(0, pcm.size / AudioSpec.BYTES_PER_FRAME, -1)
-        track.setPreferredDevice(device)
+        track.preferredDevice = device
         return track
     }
 

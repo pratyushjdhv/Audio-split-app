@@ -79,8 +79,9 @@ Supporting pieces:
 
 ## Invariants that are easy to break
 
-These invariants came from measurements on real devices, mainly a OnePlus OPD2305 running Android
-14. The comments next to them explain the reasoning, so read those before changing anything here.
+These invariants came from measurements on real devices, mainly a OnePlus OPD2305 running
+Android 14. The comments next to them explain the reasoning, so read those before changing
+anything here.
 
 - **The mirror must never play as `USAGE_MEDIA`.** It uses `AudioSpec.mirrorAttributes()`
   (`USAGE_ASSISTANCE_ACCESSIBILITY`). A pinned media track fights the source app's media track:
