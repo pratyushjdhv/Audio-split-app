@@ -8,8 +8,10 @@ AudioSplit: a single-module Android app (`:app`, package `com.audiosplit`) that 
 another app is playing to a second output device, so a wired pair and a Bluetooth pair hear the
 same thing at once. It captures system playback with `AudioPlaybackCapture` (MediaProjection)
 and re-plays it on an `AudioTrack` pinned with `setPreferredDevice()`. The UI is Jetpack Compose
-with no ViewModel and no DI. The app has no network code at all, and the README's privacy section
-promises that, so keep it that way.
+with one `AndroidViewModel` and no DI. The app has no network code and no internet permission.
+`PRIVACY.md` (the Google Play privacy policy), the README's privacy section and the Data safety
+answers in `docs/play-store.md` all promise that. Any new permission, stored setting or network
+use must update all three.
 
 ## Build & run
 
@@ -18,13 +20,15 @@ Use `gradlew.bat` on Windows and `./gradlew` elsewhere.
 ```bash
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew assembleRelease    # app/build/outputs/apk/release/app-release.apk
+./gradlew bundleRelease      # app/build/outputs/bundle/release/app-release.aab (Google Play)
 ./gradlew lintDebug          # lint config: app/lint.xml
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb logcat -s MirrorEngine   # one DIAG line per second while mirroring
 ```
 
-- Requires JDK 17 (source/target) and SDK platform 35. minSdk 29 is a hard floor because
-  playback capture arrived in Android 10. targetSdk is 34.
+- Requires JDK 17 (source/target) and SDK platform 36. minSdk 29 is a hard floor because
+  playback capture arrived in Android 10. targetSdk is 36, the level Google Play requires for
+  new apps and updates since 31 August 2026.
 - **There are no tests**, unit or instrumented. Routing and sync behaviour depend on the OEM audio
   policy, so you can only verify them on a real device with both outputs connected. The in-app
   "Test both outputs" dual-tone check is the routing test.
@@ -34,7 +38,8 @@ adb logcat -s MirrorEngine   # one DIAG line per second while mirroring
   `storePassword`, `keyAlias`, `keyPassword`). Without that file, release builds fall back to the
   debug key, and the result won't install over a published release.
 - Releases: bump `versionCode`/`versionName` in `app/build.gradle.kts`, tag `vX.Y`, and publish a
-  GitHub Release with `AudioSplit-<version>.apk`.
+  GitHub Release with `AudioSplit-<version>.apk`. Google Play gets the `bundleRelease` `.aab` of
+  the same version; `docs/play-store.md` has the Play Console steps and answers.
 - Leave `res/mipmap-anydpi-v26` in place even though lint calls the qualifier obsolete. AAPT2
   needs it for `<adaptive-icon>` (see `app/lint.xml`).
 
@@ -123,3 +128,7 @@ anything here.
 - `MirrorSettings` keeps the pre-1.4 SharedPreferences key names so updates keep users'
   settings. It migrates the old single `delay_ms` into the per-pair key once.
 - `DIAG`-tagged log lines are diagnostics only. Nothing may feed them back into the audio path.
+- Edge-to-edge is mandatory at targetSdk 36. The theme is dark-only, so `MainActivity` pins light
+  system-bar icons with `SystemBarStyle.dark`; the default auto style turns them dark on a
+  light-mode phone. `MirrorScreen` pads `WindowInsets.safeDrawing` inside its scroll, and any
+  new full-width UI has to respect the insets too.

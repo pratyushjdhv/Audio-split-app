@@ -16,14 +16,15 @@ val releaseSigning: Properties? = rootProject.file("keystore.properties")
 
 android {
     namespace = "com.audiosplit"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.audiosplit"
         minSdk = 29
-        targetSdk = 34
-        versionCode = 6
-        versionName = "1.4.1"
+        // Google Play requires API 36 for new apps and updates from 31 August 2026.
+        targetSdk = 36
+        versionCode = 7
+        versionName = "1.5"
     }
 
     signingConfigs {

@@ -196,10 +196,12 @@ your browser or file manager — allow it.
 
 ```bash
 ./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk
+./gradlew bundleRelease     # app/build/outputs/bundle/release/app-release.aab (for Google Play)
 ./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Needs JDK 17 and an Android SDK with platform 35. Release builds are signed with the key
+Needs JDK 17 and an Android SDK with platform 36. Publishing on Google Play is covered
+step by step in [docs/play-store.md](docs/play-store.md). Release builds are signed with the key
 named in a git-ignored `keystore.properties` at the project root (`storeFile`,
 `storePassword`, `keyAlias`, `keyPassword`); without that file they fall back to the debug
 key, which installs fine but won't update a published release.
@@ -208,10 +210,12 @@ key, which installs fine but won't update a published release.
 
 ## Privacy
 
-No network code exists in this app at all. Nothing is recorded, nothing is stored, nothing
-leaves the tablet. The screen-capture permission is only there because Android bundles
-audio capture under it; the app never creates a screen capture and never looks at your
-display.
+No network code exists in this app at all, and it doesn't even have the internet
+permission. Nothing is recorded and nothing leaves the tablet; the only things kept are
+the app's own settings (your chosen headphones, delays, volume), on the tablet. The
+screen-capture permission is only there because Android bundles audio capture under it;
+the app never creates a screen capture and never looks at your display. Full policy:
+[PRIVACY.md](PRIVACY.md).
 
 ---
 

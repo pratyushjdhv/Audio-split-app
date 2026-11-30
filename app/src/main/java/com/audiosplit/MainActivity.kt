@@ -7,17 +7,29 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.audiosplit.audio.OutputDevice
@@ -27,15 +39,41 @@ import com.audiosplit.ui.MirrorScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The screen is dark whatever the system theme, so the bar icons are always light.
+        // The default (auto) style would turn them dark on a phone in light mode.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
+        // dark() switches off the system's translucent backing behind three-button
+        // navigation; keep it, so the buttons stay readable over the cards. Gesture
+        // navigation has no backing either way.
+        window.isNavigationBarContrastEnforced = true
         super.onCreate(savedInstanceState)
         setContent {
             AudioSplitTheme {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    MirrorRoute()
+                    // A plain Box: Surface would stretch the scrim below to full screen.
+                    Box(Modifier.fillMaxSize()) {
+                        MirrorRoute()
+                        StatusBarScrim()
+                    }
                 }
             }
         }
     }
+}
+
+/** Fades the cards out under the status bar so they don't run into the clock and icons. */
+@Composable
+private fun StatusBarScrim(color: Color = MaterialTheme.colorScheme.background) {
+    val height = with(LocalDensity.current) { (WindowInsets.statusBars.getTop(this) * 1.2f).toDp() }
+    Spacer(
+        Modifier
+            .fillMaxWidth()
+            .height(height)
+            .background(Brush.verticalGradient(listOf(color, color.copy(alpha = 0.8f), Color.Transparent)))
+    )
 }
 
 /** Connects the screen to the view model, the service and the two system dialogs. */

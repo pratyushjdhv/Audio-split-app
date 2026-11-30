@@ -3,6 +3,7 @@ package com.audiosplit
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 
 /**
@@ -34,6 +35,9 @@ class StartMirrorActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Nothing is drawn here, but transparent bars stop solid ones flashing over the
+        // video while the dialog opens.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         // Recreated with a dialog already up: its result is still delivered here.
         if (savedInstanceState != null) return
