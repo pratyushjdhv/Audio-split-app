@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -80,7 +82,11 @@ fun MirrorScreen(
             // Inside the scroll, so the cards slide under the transparent system bars but
             // the first and last ones still come to rest clear of them.
             .windowInsetsPadding(WindowInsets.safeDrawing)
-            .padding(20.dp),
+            .padding(20.dp)
+            // A centred column on tablets and in landscape, where full-width cards stretch
+            // every line across the screen. Phones are narrower than this, so it changes nothing there.
+            .wrapContentWidth()
+            .widthIn(max = 720.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("AudioSplit", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
