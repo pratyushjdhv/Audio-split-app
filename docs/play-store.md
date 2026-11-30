@@ -91,8 +91,13 @@ means no more updates for the GitHub APKs.
 | --- | --- | --- |
 | App icon | 512 × 512 PNG, 32-bit | [`store/icon-512.png`](store/icon-512.png) |
 | Feature graphic | 1024 × 500 PNG or JPEG | [`store/feature-graphic.png`](store/feature-graphic.png) |
-| Phone screenshots | 2 to 8. Each side 320 to 3840 px, and the long side no more than twice the short side | Take your own |
-| Tablet screenshots | Optional, but the app is built for tablets, so add some (7-inch and 10-inch) | Take your own |
+| Phone screenshots | 2 to 8. Each side 320 to 3840 px, and the long side no more than twice the short side | Best taken on a phone; until then [`portrait-1-sharing.png`](store/screenshots/portrait-1-sharing.png) and [`portrait-2-sync.png`](store/screenshots/portrait-2-sync.png) fit the rules |
+| Tablet screenshots | Optional, but the app is built for tablets, so add some (7-inch and 10-inch) | [`tablet-1-sharing.png`](store/screenshots/tablet-1-sharing.png), [`tablet-2-sync.png`](store/screenshots/tablet-2-sync.png) |
+
+The screenshots come from a OnePlus Pad Go (2408 × 1720) while it shared a real video. The
+status bar and a picture-in-picture video in the empty margin are painted over in the app's
+background colour; nothing of the app itself is edited. The portrait files are the centred
+column of the same shots.
 
 `python docs/store/make_graphics.py` (needs Pillow) redraws the icon and feature graphic.
 The icon is the launcher icon, so if `ic_launcher_foreground.xml` changes, change the script
