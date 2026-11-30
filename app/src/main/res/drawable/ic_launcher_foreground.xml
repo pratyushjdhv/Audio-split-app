@@ -3,19 +3,35 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- One source splitting into two outputs. -->
+    <!-- One video split to two headphones. docs/store/make_graphics.py draws the same shapes for
+         the Google Play icon, so change both together. -->
+    <!-- The video. Its play mark is a hole (evenOdd), not a dark shape, so the themed icon shows it. -->
     <path
         android:fillColor="#7AD9FF"
-        android:pathData="M50,30h8v18h-8z" />
+        android:fillType="evenOdd"
+        android:pathData="M46,30h16a4,4 0,0 1,4 4v8a4,4 0,0 1,-4 4h-16a4,4 0,0 1,-4 -4v-8a4,4 0,0 1,4 -4z M51.5,34.5v9l8,-4.5z" />
     <path
         android:strokeColor="#7AD9FF"
-        android:strokeWidth="5"
+        android:strokeWidth="2.4"
         android:fillColor="#00000000"
-        android:pathData="M54,48 L54,56 L36,56 L36,66 M54,56 L72,56 L72,66" />
-    <path
-        android:fillColor="#FFB8A8"
-        android:pathData="M30,66m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
-    <path
-        android:fillColor="#FFB8A8"
-        android:pathData="M78,66m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+        android:pathData="M39.5,57V51.5H68.5V57M54,46V51.5" />
+    <!-- The headset of ic_headphones.xml at 1.1x, centred on x = 39.5 and 68.5, top at y = 56.5. -->
+    <group
+        android:translateX="26.3"
+        android:translateY="55.4"
+        android:scaleX="1.1"
+        android:scaleY="1.1">
+        <path
+            android:fillColor="#FFB8A8"
+            android:pathData="M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87 3.13,-7 7,-7s7,3.13 7,7v2h-4v8h3c1.66,0 3,-1.34 3,-3v-7c0,-4.97 -4.03,-9 -9,-9z" />
+    </group>
+    <group
+        android:translateX="55.3"
+        android:translateY="55.4"
+        android:scaleX="1.1"
+        android:scaleY="1.1">
+        <path
+            android:fillColor="#FFB8A8"
+            android:pathData="M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87 3.13,-7 7,-7s7,3.13 7,7v2h-4v8h3c1.66,0 3,-1.34 3,-3v-7c0,-4.97 -4.03,-9 -9,-9z" />
+    </group>
 </vector>

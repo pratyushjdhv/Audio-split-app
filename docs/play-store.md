@@ -87,12 +87,16 @@ means no more updates for the GitHub APKs.
 
 ## 5. Graphics
 
-| Asset | Requirement |
-| --- | --- |
-| App icon | 512 × 512 PNG, 32-bit |
-| Feature graphic | 1024 × 500 PNG or JPEG |
-| Phone screenshots | 2 to 8. Each side 320 to 3840 px, and the long side no more than twice the short side |
-| Tablet screenshots | Optional, but the app is built for tablets, so add some (7-inch and 10-inch) |
+| Asset | Requirement | File |
+| --- | --- | --- |
+| App icon | 512 × 512 PNG, 32-bit | [`store/icon-512.png`](store/icon-512.png) |
+| Feature graphic | 1024 × 500 PNG or JPEG | [`store/feature-graphic.png`](store/feature-graphic.png) |
+| Phone screenshots | 2 to 8. Each side 320 to 3840 px, and the long side no more than twice the short side | Take your own |
+| Tablet screenshots | Optional, but the app is built for tablets, so add some (7-inch and 10-inch) | Take your own |
+
+`python docs/store/make_graphics.py` (needs Pillow) redraws the icon and feature graphic.
+The icon is the launcher icon, so if `ic_launcher_foreground.xml` changes, change the script
+to match and run it again. Play rounds the icon's corners itself, so the file is square.
 
 Most current phones take screenshots taller than 2:1 (1080 × 2400, for example), which
 Play rejects. Crop them to 1080 × 2160, or take them on a tablet. Use real headphones

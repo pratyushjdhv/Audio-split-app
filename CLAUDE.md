@@ -42,6 +42,9 @@ adb logcat -s MirrorEngine   # one DIAG line per second while mirroring
   the same version; `docs/play-store.md` has the Play Console steps and answers.
 - Leave `res/mipmap-anydpi-v26` in place even though lint calls the qualifier obsolete. AAPT2
   needs it for `<adaptive-icon>` (see `app/lint.xml`).
+- `docs/store/make_graphics.py` (Python + Pillow) draws the Play icon and feature graphic into
+  `docs/store/`. It repeats the shapes of `ic_launcher_foreground.xml`, so if the launcher icon
+  changes, update the script and run it again.
 
 ## Architecture
 
